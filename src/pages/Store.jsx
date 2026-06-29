@@ -3,20 +3,26 @@ import Hero from '../components/Hero'
 import axios from 'axios'
 import ProductCard from '../components/ProductCard'
 import { Link, useParams } from 'react-router-dom'
+import ProductSkelton from '../components/ProductSkeleton'
 
 const Store = () => {
 
   const { slug } = useParams();
   const [products, setProducts] = useState([]);
   const [Categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [limit, setLimit] = useState(30);
 
 
   function getProduct() {
-    let API = "https://dummyjson.com/products"
+    let API = `https://dummyjson.com/products?limit=${limit}`
 
     if (slug != null) {
       API = `https://dummyjson.com/products/category/${slug}`
     }
+
+    setLoading(true)
+
     axios.get(API).then(
       (response) => {
         // console.log(response.data.products);
@@ -27,6 +33,10 @@ const Store = () => {
       (error) => {
         // console.log(error)
         setProducts([])
+      }
+    ).finally(
+      () => {
+        setLoading(false)
       }
     )
   }
@@ -57,13 +67,13 @@ const Store = () => {
       getProduct()
 
     },
-    [slug]
+    [slug, limit]
   )
 
   return (
     <>
       <Hero
-        title="Diwali offer!"
+        title="Top deals!"
         subtitle="Discover amazing deals on top brands."
         bgImage="store.jpg"
         buttonText="Shop Now"
@@ -87,23 +97,34 @@ const Store = () => {
             }
 
 
-
-
           </ul>
         </div>
         <div className='col-span-4'>
           <div className='mx-auto gap-10 grid grid-cols-4'>
+
+            <select className='col-span-full rounded-2xl bg-stone-700 text-white outline-none w-30 p-2' onChange={(e) => setLimit(e.target.value)} name="" id="">
+              <option value="30" defaultChecked>30</option>
+              <option value="60">60</option>
+              <option value="90">90</option>
+              <option value="120">120</option>
+              <option value="150">150</option>
+              <option value="180">180</option>
+              <option value="210">210</option>
+            </select>
             {
-              products.map((prod) => {
-                return <ProductCard
-                  key={prod.id}
-                  id={prod.id}
-                  image={prod.thumbnail}
-                  title={prod.title}
-                  price={prod.price}
-                  discount={prod.discountPercentage}
-                />
-              })
+              loading ?
+                [1, 2, 3, 4, 5, 6].map((d, i) => <ProductSkelton />)
+                :
+                products.map((prod) => {
+                  return <ProductCard
+                    key={prod.id}
+                    id={prod.id}
+                    image={prod.thumbnail}
+                    title={prod.title}
+                    price={prod.price}
+                    discount={prod.discountPercentage}
+                  />
+                })
             }
           </div>
         </div>

@@ -1,11 +1,16 @@
 import React, { useState } from "react";
 import { ShoppingCart, Menu, X } from "lucide-react";
 import { data, Link, useLocation } from "react-router-dom";
+import { useContext } from "react";
+import { StoreContext } from "../context/Context";
 
 const Header = () => {
+
+    const { cart } = useContext(StoreContext)
     const location = useLocation();
 
     const [isOpen, setIsOpen] = useState(false);
+
 
     const items = [
         {
@@ -60,12 +65,15 @@ const Header = () => {
                     />
 
                     {/* Cart */}
-                    <div className="relative cursor-pointer">
-                        <ShoppingCart size={26} />
-                        <span className="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs px-2 py-0.5 rounded-full">
-                            3
-                        </span>
-                    </div>
+                    <Link to="/cart">
+                        <div className="relative cursor-pointer">
+                            <ShoppingCart size={26} />
+                            <span className="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs px-2 py-0.5 rounded-full">
+                                {cart.length ?? 0}
+                            </span>
+                        </div>
+                    </Link>
+
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -90,10 +98,13 @@ const Header = () => {
                         className="w-full border rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
 
-                    <div className="flex items-center gap-2 cursor-pointer">
-                        <ShoppingCart size={22} />
-                        <span>Cart (3)</span>
-                    </div>
+                    <Link to="/cart">
+                        <div className="flex items-center gap-2 cursor-pointer">
+                            <ShoppingCart size={22} />
+                            <span>Cart({cart.length ?? 0})</span>
+                        </div>
+                    </Link>
+
                 </div>
             )}
         </header>

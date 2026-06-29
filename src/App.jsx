@@ -6,6 +6,8 @@ import Store from './pages/Store'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import DynamicPage from './pages/DynamicPage'
+import About from './pages/About'
+import CartPage from './pages/Cart'
 
 const App = () => {
   const routers = createBrowserRouter([
@@ -16,6 +18,10 @@ const App = () => {
         {
           path: "/",
           element: <Home />
+        },
+        {
+          path: "/about?",
+          element: <About />
         },
         {
           path: "/store/:slug?",
@@ -30,8 +36,12 @@ const App = () => {
           element: <NotFound />
         },
         {
-          path:"overview/:id",
+          path:"/overview/:id",
           element:<DynamicPage/>
+        },
+        {
+          path: "/cart",
+          element: <CartPage />
         }
       ]
     }

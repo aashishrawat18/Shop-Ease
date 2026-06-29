@@ -1,7 +1,17 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
+import { StoreContext } from "../context/Context";
 
-const ProductCard = ({ image, title, price, oldPrice, discount, id }) => {
+const ProductCard = ({
+    image,
+    title,
+    price,
+    oldPrice,
+    discount,
+    id }) => {
+
+    const { addToCart } = useContext(StoreContext)
+
     return (
         <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden group">
 
@@ -38,7 +48,21 @@ const ProductCard = ({ image, title, price, oldPrice, discount, id }) => {
                 </div>
 
                 {/* Add to Cart Button */}
-                <button className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition duration-300">
+                <button
+                    onClick={() => {
+                        addToCart(
+                            {
+                                image,
+                                title,
+                                price,
+                                oldPrice,
+                                discount,
+                                id,
+                                qty: 1
+                            }
+                        )
+                    }}
+                    className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition duration-300">
                     Add to Cart
                 </button>
             </div>
